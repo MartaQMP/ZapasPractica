@@ -1,0 +1,25 @@
+﻿@model ImagenZapatilla
+
+<h5>Registro @ViewBag.Posicion de @ViewBag.Ultimo</h5>
+@if (Model != null)
+{
+
+    <nav aria-label="Page navigation example">
+        <ul class="pagination">
+            <li class="page-item">
+                <a class="page-link" onclick="cargarPaginacion(1)">Primero</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" onclick="cargarPaginacion(@ViewBag.Anterior)">Anterior</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" onclick="cargarPaginacion(@ViewBag.Siguiente)">Siguiente</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" onclick="cargarPaginacion(@ViewBag.Ultimo)">Ultimo</a>
+            </li>
+        </ul>
+    </nav>
+    <hr />
+    <img src="@Model.Imagen" style="width:200px" />
+}

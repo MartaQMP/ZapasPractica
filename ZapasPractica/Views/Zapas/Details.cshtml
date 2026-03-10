@@ -1,0 +1,27 @@
+﻿@model Zapatilla
+@{
+    int posicion = (int)ViewBag.Posicion;
+}
+@section Scripts{
+    <script>
+        function cargarPaginacion(pos) {
+            var id = @Model.IdProducto;
+            var url = "/Zapas/_PartialPaginacion?posicion=" + pos + "&id=" + id;
+            $("#contenedorimagenes").load(url);
+        }
+
+        $(document).ready(function() {
+            cargarPaginacion(@posicion);
+        });
+    </script>
+}
+
+
+<ul class="list-group">
+    <li class="list-group-item">Id: @Model.IdProducto</li>
+    <li class="list-group-item">Nombre: @Model.Nombre</li>
+    <li class="list-group-item">Descripcion: @Model.Descripcion</li>
+    <li class="list-group-item">Precio: @Model.Precio</li>
+</ul>
+<hr />
+<div id="contenedorimagenes" style="background-color:cornflowerblue"></div>

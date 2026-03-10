@@ -1,0 +1,10 @@
+﻿@model List<Zapatilla>
+
+@if(Model != null)
+{
+    @foreach(Zapatilla zapatilla in Model)
+    {
+        <a asp-controller="Zapas" asp-action="Details" asp-route-id="@zapatilla.IdProducto" class="btn btn-success">@zapatilla.Nombre</a>
+        <hr />
+    }
+}
